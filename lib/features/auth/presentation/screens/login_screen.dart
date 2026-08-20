@@ -43,6 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _isLoading = true);
 
     try {
+      // 1. Appel asynchrone
       final result = await _authService.login(email, password);
 
       setState(() => _isLoading = false);
@@ -54,9 +55,12 @@ class _LoginScreenState extends State<LoginScreen> {
         // await storage.write(key: 'jwt_token', value: token);
 
           _showMessage("Connexion réussie !");
+
+          // 2. Protection avec la vérification 'mounted'
+        if (!mounted) return;
         
         // Redirection vers l'écran d'accueil
-        // Navigator.pushReplacementNamed(context, '/home');      
+        Navigator.pushReplacementNamed(context, '/home');    
       }else {
         _showMessage("Échec de la connexion $result");
       }
